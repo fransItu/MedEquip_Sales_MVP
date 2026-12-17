@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-title"><h1>Quotations</h1></div>
+<section class="panel"><h2>Create quotation</h2><form method="post">
+<label>Customer<select name="customer_id" required>{% for c in customers %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<div class="quote-items">{% for p in products %}<div class="quote-row"><input type="hidden" name="product_id" value="{{ p.id }}"><span><strong>{{ p.name }}</strong><small>R {{ "%.2f"|format(p.price) }} | stock {{ p.stock }}</small></span><input name="quantity" type="number" min="0" max="{{ p.stock }}" value="0"></div>{% endfor %}</div>
+<label>Notes<textarea name="notes"></textarea></label><button class="btn primary">Create quotation</button>
+</form></section>
+<section class="panel"><h2>Quotation history</h2><table><tr><th>Quotation</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Action</th></tr>
+{% for q in quotations %}<tr><td>QT-{{ "%05d"|format(q.id) }}</td><td>{{ q.customer_name }}</td><td>{{ q.created_at }}</td><td>R {{ "%.2f"|format(q.total) }}</td><td>{{ q.status }}</td><td>{% if q.status != 'Converted' %}<form method="post" action="{{ url_for('convert_quote', qid=q.id) }}"><button class="btn small">Convert to invoice</button></form>{% else %}—{% endif %}</td></tr>{% endfor %}</table></section>
+{% endblock %}

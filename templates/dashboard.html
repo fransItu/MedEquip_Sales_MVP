@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+<div class="card"><small>Total sales</small><strong>R {{ "%.2f"|format(total_sales) }}</strong></div>
+<div class="card"><small>Outstanding</small><strong>R {{ "%.2f"|format(unpaid) }}</strong></div>
+<div class="card"><small>Equipment</small><strong>{{ products|length }}</strong></div>
+<div class="card"><small>Low stock items</small><strong>{{ low_stock }}</strong></div>
+</div>
+<div class="grid2">
+<section class="panel"><div class="panel-title"><h2>Recent invoices</h2><a class="btn" href="{{ url_for('sales') }}">View all</a></div>
+<table><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+{% for s in sales %}<tr><td>{{ s.invoice_number }}</td><td>{{ s.customer_name }}</td><td>R {{ "%.2f"|format(s.total) }}</td><td><span class="badge">{{ s.status }}</span></td></tr>{% else %}<tr><td colspan="4">No sales yet.</td></tr>{% endfor %}</table></section>
+<section class="panel"><div class="panel-title"><h2>Stock alerts</h2></div>
+<table><tr><th>Equipment</th><th>SKU</th><th>Stock</th></tr>
+{% for p in products if p.stock <= 5 %}<tr><td>{{ p.name }}</td><td>{{ p.sku }}</td><td><span class="danger-text">{{ p.stock }}</span></td></tr>{% else %}<tr><td colspan="3">All stock levels are healthy.</td></tr>{% endfor %}</table></section>
+</div>
+{% endblock %}

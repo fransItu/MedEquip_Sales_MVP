@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>Add Customer</h1><section class="panel"><form method="post" class="form-grid">
+<label>Organisation name<input name="name" required></label><label>Type<select name="customer_type"><option>Hospital</option><option>Clinic</option><option>Private Practice</option><option>Government</option><option>NGO</option></select></label>
+<label>Contact person<input name="contact_person"></label><label>Phone<input name="phone"></label><label>Email<input name="email" type="email"></label>
+<label class="wide">Address<input name="address"></label><div class="wide"><button class="btn primary">Save customer</button> <a class="btn" href="{{ url_for('customers') }}">Cancel</a></div>
+</form></section>{% endblock %}

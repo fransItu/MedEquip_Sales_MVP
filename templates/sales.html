@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<h1>Sales & Invoices</h1><section class="panel"><table><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Action</th></tr>
+{% for s in sales %}<tr><td><strong>{{ s.invoice_number }}</strong></td><td>{{ s.customer_name }}</td><td>{{ s.created_at }}</td><td>R {{ "%.2f"|format(s.total) }}</td><td><span class="badge">{{ s.status }}</span></td><td>{% if s.status == 'Unpaid' %}<form method="post" action="{{ url_for('mark_paid', sid=s.id) }}"><button class="btn small">Mark paid</button></form>{% else %}Paid{% endif %}</td></tr>{% else %}<tr><td colspan="6">No invoices yet.</td></tr>{% endfor %}</table></section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-title"><h1>Customers</h1><a class="btn primary" href="{{ url_for('new_customer') }}">+ Add customer</a></div>
+<section class="panel"><table><tr><th>Organisation</th><th>Type</th><th>Contact</th><th>Phone</th><th>Email</th><th>Address</th></tr>
+{% for c in customers %}<tr><td><strong>{{ c.name }}</strong></td><td>{{ c.customer_type }}</td><td>{{ c.contact_person or '-' }}</td><td>{{ c.phone or '-' }}</td><td>{{ c.email or '-' }}</td><td>{{ c.address or '-' }}</td></tr>{% endfor %}</table></section>
+{% endblock %}

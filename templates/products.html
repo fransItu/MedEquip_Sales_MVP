@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-title"><h1>Equipment Catalogue</h1><a class="btn primary" href="{{ url_for('new_product') }}">+ Add equipment</a></div>
+<section class="panel"><table><tr><th>Equipment</th><th>Category</th><th>SKU</th><th>Price</th><th>Stock</th><th>Warranty</th><th>Supplier</th></tr>
+{% for p in products %}<tr><td><strong>{{ p.name }}</strong><br><small>{{ p.brand or '' }} {{ p.model or '' }}</small></td><td>{{ p.category }}</td><td>{{ p.sku or '-' }}</td><td>R {{ "%.2f"|format(p.price) }}</td><td>{{ p.stock }}</td><td>{{ p.warranty or '-' }}</td><td>{{ p.supplier or '-' }}</td></tr>{% endfor %}</table></section>
+{% endblock %}
